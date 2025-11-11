@@ -49,6 +49,7 @@ interface MenuItem {
   category: string;
   image_url: string | null;
   is_available: boolean;
+  is_featured: boolean;
 }
 
 interface Reservation {
@@ -80,6 +81,7 @@ const Admin = () => {
     category: "Plats Principaux",
     image_url: "",
     is_available: true,
+    is_featured: false,
   });
 
   const [imageFile, setImageFile] = useState<File | null>(null);
@@ -179,6 +181,7 @@ const Admin = () => {
       category: "Plats Principaux",
       image_url: "",
       is_available: true,
+      is_featured: false,
     });
     setEditingItem(null);
     setImageFile(null);
@@ -193,6 +196,7 @@ const Admin = () => {
       category: item.category,
       image_url: item.image_url || "",
       is_available: item.is_available,
+      is_featured: item.is_featured,
     });
     setImageFile(null);
     setDialogOpen(true);
@@ -251,6 +255,7 @@ const Admin = () => {
       category: formData.category,
       image_url: imageUrl || null,
       is_available: formData.is_available,
+      is_featured: formData.is_featured,
     };
 
     if (editingItem) {
@@ -467,6 +472,15 @@ const Admin = () => {
                       <Label htmlFor="is_available">Article disponible</Label>
                     </div>
 
+                    <div className="flex items-center space-x-2">
+                      <Switch
+                        id="is_featured"
+                        checked={formData.is_featured}
+                        onCheckedChange={(checked) => setFormData({ ...formData, is_featured: checked })}
+                      />
+                      <Label htmlFor="is_featured">Afficher dans "Nos Spécialités"</Label>
+                    </div>
+
                     <Button type="submit" className="w-full" disabled={uploading}>
                       {uploading ? "Upload en cours..." : editingItem ? "Modifier" : "Ajouter"}
                     </Button>
@@ -498,6 +512,11 @@ const Admin = () => {
                             <span className={`px-3 py-1 rounded-full text-sm font-medium ${item.is_available ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
                               {item.is_available ? 'Disponible' : 'Indisponible'}
                             </span>
+                            {item.is_featured && (
+                              <span className="px-3 py-1 rounded-full text-sm font-medium bg-primary/10 text-primary">
+                                ⭐ Spécialité
+                              </span>
+                            )}
                           </div>
                           <p className="text-muted-foreground mb-4 leading-relaxed">{item.description}</p>
                           <div className="flex gap-6 text-base">

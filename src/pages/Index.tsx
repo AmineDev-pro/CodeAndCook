@@ -24,7 +24,7 @@ const Index = () => {
         .from('menu_items')
         .select('*')
         .eq('is_available', true)
-        .limit(3);
+        .eq('is_featured', true);
       if (data) setFeaturedItems(data);
     };
     fetchFeaturedItems();
