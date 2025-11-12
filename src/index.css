@@ -148,4 +148,22 @@ All colors MUST be HSL.
   .animate-slow-zoom {
     animation: slow-zoom 20s ease-in-out infinite;
   }
+
+  @keyframes gradient-shift {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient-shift 8s ease infinite;
+  }
+
+  .shadow-card-hover {
+    box-shadow: 0 12px 48px hsla(25 88% 55% / 0.15);
+  }
 }

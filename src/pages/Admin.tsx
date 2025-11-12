@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { toast } from "sonner";
-import { Plus, Pencil, Trash2, LogOut, Home, CheckCircle, XCircle, Calendar, Clock, Users, Mail, Phone } from "lucide-react";
+import { Plus, Pencil, Trash2, LogOut, Home, CheckCircle, XCircle, Calendar, Clock, Users, Mail, Phone, Database, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import tajineImage from "@/assets/tajine-poulet.jpg";
@@ -313,40 +313,93 @@ const Admin = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background to-secondary/30">
-      <div className="bg-hero-gradient py-10 px-4 shadow-lg">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex justify-between items-center mb-6">
+    <div className="min-h-screen bg-gradient-to-br from-background via-secondary/20 to-accent/10">
+      <div className="bg-hero-gradient py-12 px-4 shadow-2xl relative overflow-hidden">
+        <div className="absolute inset-0 bg-black/10"></div>
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="flex flex-wrap gap-3 justify-between items-center mb-8">
             <Link to="/">
-              <Button variant="ghost" className="text-white hover:bg-white/20">
-                <Home className="mr-2 h-4 w-4" />
+              <Button variant="ghost" className="text-white hover:bg-white/20 hover-scale backdrop-blur-sm">
+                <Home className="mr-2 h-5 w-5" />
                 Retour au Site
               </Button>
             </Link>
-            <Button variant="secondary" onClick={handleLogout} className="hover-scale">
-              <LogOut className="mr-2 h-4 w-4" />
-              Déconnexion
-            </Button>
+            <div className="flex gap-3">
+              <Button 
+                variant="secondary" 
+                onClick={handleLogout} 
+                className="hover-scale shadow-lg"
+              >
+                <LogOut className="mr-2 h-4 w-4" />
+                Déconnexion
+              </Button>
+            </div>
           </div>
-          <h1 className="text-5xl font-bold text-white animate-fade-in">Panneau Admin</h1>
-          <p className="text-white/90 text-xl mt-3 animate-fade-in animation-delay-200">Gérez votre menu en toute simplicité</p>
+          <div className="flex items-center gap-4 mb-4">
+            <Sparkles className="h-12 w-12 text-white animate-pulse" />
+            <h1 className="text-5xl md:text-6xl font-bold text-white animate-fade-in drop-shadow-2xl">
+              Panneau Admin
+            </h1>
+          </div>
+          <p className="text-white/95 text-xl mt-3 animate-fade-in animation-delay-200 drop-shadow-lg">
+            Gérez votre restaurant en toute simplicité
+          </p>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 py-8">
+        {/* Quick Actions Card */}
+        <Card className="mb-8 p-6 bg-gradient-to-r from-primary/5 via-accent/5 to-primary/5 border-2 border-primary/20 hover:border-primary/40 transition-all duration-300 hover:shadow-card-hover animate-fade-in">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <div className="p-3 bg-primary/10 rounded-xl">
+                <Database className="h-8 w-8 text-primary" />
+              </div>
+              <div>
+                <h3 className="text-xl font-semibold text-foreground mb-1">Gestion Avancée de la Base de Données</h3>
+                <p className="text-muted-foreground">Accédez à toutes les tables, fonctions et configurations de votre backend</p>
+              </div>
+            </div>
+            <Button 
+              className="bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-white shadow-lg hover-scale min-w-[200px]"
+              size="lg"
+              onClick={() => {
+                // This will be replaced by lov-open-backend action
+                toast.info("Ouverture du backend...");
+              }}
+            >
+              <Database className="mr-2 h-5 w-5" />
+              Ouvrir le Backend
+            </Button>
+          </div>
+        </Card>
+
         <Tabs defaultValue="menu" className="w-full">
-          <TabsList className="grid w-full max-w-md mx-auto grid-cols-2 mb-8">
-            <TabsTrigger value="menu">Gestion du Menu</TabsTrigger>
-            <TabsTrigger value="reservations">Réservations</TabsTrigger>
+          <TabsList className="grid w-full max-w-md mx-auto grid-cols-2 mb-8 h-12 bg-card shadow-lg">
+            <TabsTrigger value="menu" className="text-base data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white transition-all">
+              Gestion du Menu
+            </TabsTrigger>
+            <TabsTrigger value="reservations" className="text-base data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white transition-all">
+              Réservations
+            </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="menu">
-            <div className="flex justify-between items-center mb-8">
-              <h2 className="text-2xl font-semibold">Gestion du Menu</h2>
+          <TabsContent value="menu" className="animate-fade-in">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+              <div>
+                <h2 className="text-3xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                  Gestion du Menu
+                </h2>
+                <p className="text-muted-foreground mt-1">Créez et modifiez vos plats</p>
+              </div>
               <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
                 <DialogTrigger asChild>
-                  <Button onClick={resetForm}>
-                    <Plus className="mr-2 h-4 w-4" />
+                  <Button 
+                    onClick={resetForm}
+                    className="bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-white shadow-lg hover-scale"
+                    size="lg"
+                  >
+                    <Plus className="mr-2 h-5 w-5" />
                     Ajouter un Article
                   </Button>
                 </DialogTrigger>
@@ -493,43 +546,44 @@ const Admin = () => {
               {menuItems.map((item, index) => (
                 <Card 
                   key={item.id} 
-                  className="overflow-hidden hover:shadow-card-hover transition-all duration-300 animate-fade-in"
+                  className="overflow-hidden hover:shadow-card-hover transition-all duration-500 animate-fade-in border-2 hover:border-primary/30 bg-gradient-to-br from-card to-card/50"
                   style={{ animationDelay: `${index * 50}ms` }}
                 >
-                  <div className="flex flex-col md:flex-row">
-                    <div className="md:w-48 h-48 bg-gradient-to-br from-primary/10 to-accent/10 overflow-hidden">
+                  <div className="flex flex-col md:flex-row group">
+                    <div className="md:w-48 h-48 bg-gradient-to-br from-primary/10 to-accent/10 overflow-hidden relative">
                       <img 
                         src={item.image_url || menuImages[item.name] || tajineImage}
                         alt={item.name}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     </div>
                     <div className="flex-1 p-6">
-                      <div className="flex justify-between items-start">
+                      <div className="flex flex-col lg:flex-row justify-between items-start gap-4">
                         <div className="flex-1">
-                          <div className="flex items-center gap-3 mb-3">
-                            <h3 className="text-2xl font-semibold">{item.name}</h3>
-                            <span className={`px-3 py-1 rounded-full text-sm font-medium ${item.is_available ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
-                              {item.is_available ? 'Disponible' : 'Indisponible'}
+                          <div className="flex flex-wrap items-center gap-2 mb-3">
+                            <h3 className="text-2xl font-bold text-foreground">{item.name}</h3>
+                            <span className={`px-3 py-1.5 rounded-full text-sm font-semibold shadow-sm ${item.is_available ? 'bg-gradient-to-r from-green-500 to-green-600 text-white' : 'bg-gradient-to-r from-red-500 to-red-600 text-white'}`}>
+                              {item.is_available ? '✓ Disponible' : '✗ Indisponible'}
                             </span>
                             {item.is_featured && (
-                              <span className="px-3 py-1 rounded-full text-sm font-medium bg-primary/10 text-primary">
+                              <span className="px-3 py-1.5 rounded-full text-sm font-semibold bg-gradient-to-r from-primary to-accent text-white shadow-sm animate-pulse">
                                 ⭐ Spécialité
                               </span>
                             )}
                           </div>
                           <p className="text-muted-foreground mb-4 leading-relaxed">{item.description}</p>
-                          <div className="flex gap-6 text-base">
-                            <span className="font-bold text-primary text-xl">{item.price} DH</span>
-                            <span className="text-muted-foreground">📍 {item.category}</span>
+                          <div className="flex flex-wrap gap-6 text-base items-center">
+                            <span className="font-bold text-primary text-2xl">{item.price} DH</span>
+                            <span className="text-muted-foreground bg-secondary/50 px-3 py-1 rounded-lg">📍 {item.category}</span>
                           </div>
                         </div>
-                        <div className="flex gap-2 ml-4">
-                          <Button variant="outline" size="icon" onClick={() => handleEdit(item)} className="hover-scale">
-                            <Pencil className="h-4 w-4" />
+                        <div className="flex lg:flex-col gap-2 w-full lg:w-auto">
+                          <Button variant="outline" size="icon" onClick={() => handleEdit(item)} className="hover-scale border-2 hover:border-primary/50 h-11 w-11">
+                            <Pencil className="h-5 w-5" />
                           </Button>
-                          <Button variant="destructive" size="icon" onClick={() => handleDelete(item.id)} className="hover-scale">
-                            <Trash2 className="h-4 w-4" />
+                          <Button variant="destructive" size="icon" onClick={() => handleDelete(item.id)} className="hover-scale h-11 w-11">
+                            <Trash2 className="h-5 w-5" />
                           </Button>
                         </div>
                       </div>
@@ -540,83 +594,87 @@ const Admin = () => {
             </div>
           </TabsContent>
 
-          <TabsContent value="reservations">
+          <TabsContent value="reservations" className="animate-fade-in">
             <div className="mb-8">
-              <h2 className="text-2xl font-semibold">Gestion des Réservations</h2>
-              <p className="text-muted-foreground mt-2">
-                {reservations.length} réservation{reservations.length > 1 ? 's' : ''} au total
-              </p>
+              <div>
+                <h2 className="text-3xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                  Gestion des Réservations
+                </h2>
+                <p className="text-muted-foreground mt-2 text-lg">
+                  {reservations.length} réservation{reservations.length > 1 ? 's' : ''} au total
+                </p>
+              </div>
             </div>
 
             <div className="grid gap-6">
               {reservations.length === 0 ? (
-                <Card className="p-12 text-center">
-                  <Calendar className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
+                <Card className="p-12 text-center border-2 border-dashed border-primary/20 bg-gradient-to-br from-card to-secondary/10">
+                  <Calendar className="mx-auto h-16 w-16 text-primary/40 mb-4 animate-pulse" />
                   <p className="text-muted-foreground text-lg">Aucune réservation pour le moment</p>
                 </Card>
               ) : (
                 reservations.map((reservation, index) => (
                   <Card 
                     key={reservation.id} 
-                    className="overflow-hidden hover:shadow-card-hover transition-all duration-300 animate-fade-in"
+                    className="overflow-hidden hover:shadow-card-hover transition-all duration-500 animate-fade-in border-2 hover:border-primary/20 bg-gradient-to-br from-card to-card/50"
                     style={{ animationDelay: `${index * 50}ms` }}
                   >
                     <div className="p-6">
-                      <div className="flex justify-between items-start mb-4">
-                        <div className="flex-1">
-                          <div className="flex items-center gap-3 mb-3">
-                            <h3 className="text-2xl font-semibold">{reservation.name}</h3>
-                            <span className={`px-3 py-1 rounded-full text-sm font-medium ${
-                              reservation.status === 'confirmed' ? 'bg-green-100 text-green-800' :
-                              reservation.status === 'cancelled' ? 'bg-red-100 text-red-800' :
-                              'bg-yellow-100 text-yellow-800'
+                      <div className="flex flex-col lg:flex-row justify-between items-start gap-4 mb-4">
+                        <div className="flex-1 w-full">
+                          <div className="flex flex-wrap items-center gap-3 mb-4">
+                            <h3 className="text-2xl font-bold text-foreground">{reservation.name}</h3>
+                            <span className={`px-4 py-1.5 rounded-full text-sm font-semibold shadow-sm ${
+                              reservation.status === 'confirmed' ? 'bg-gradient-to-r from-green-500 to-green-600 text-white' :
+                              reservation.status === 'cancelled' ? 'bg-gradient-to-r from-red-500 to-red-600 text-white' :
+                              'bg-gradient-to-r from-yellow-500 to-yellow-600 text-white'
                             }`}>
-                              {reservation.status === 'confirmed' ? 'Confirmée' :
-                               reservation.status === 'cancelled' ? 'Annulée' : 'En attente'}
+                              {reservation.status === 'confirmed' ? '✓ Confirmée' :
+                               reservation.status === 'cancelled' ? '✗ Annulée' : '⏳ En attente'}
                             </span>
                           </div>
                           
-                          <div className="grid md:grid-cols-2 gap-4 text-muted-foreground">
-                            <div className="flex items-center gap-2">
-                              <Mail className="h-4 w-4" />
-                              <span>{reservation.email}</span>
+                          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-muted-foreground">
+                            <div className="flex items-center gap-3 p-3 bg-secondary/30 rounded-lg hover:bg-secondary/50 transition-colors">
+                              <Mail className="h-5 w-5 text-primary flex-shrink-0" />
+                              <span className="truncate text-sm">{reservation.email}</span>
                             </div>
-                            <div className="flex items-center gap-2">
-                              <Phone className="h-4 w-4" />
-                              <span>{reservation.phone}</span>
+                            <div className="flex items-center gap-3 p-3 bg-secondary/30 rounded-lg hover:bg-secondary/50 transition-colors">
+                              <Phone className="h-5 w-5 text-primary flex-shrink-0" />
+                              <span className="text-sm">{reservation.phone}</span>
                             </div>
-                            <div className="flex items-center gap-2">
-                              <Calendar className="h-4 w-4" />
-                              <span>{new Date(reservation.date).toLocaleDateString('fr-FR')}</span>
+                            <div className="flex items-center gap-3 p-3 bg-secondary/30 rounded-lg hover:bg-secondary/50 transition-colors">
+                              <Calendar className="h-5 w-5 text-primary flex-shrink-0" />
+                              <span className="text-sm">{new Date(reservation.date).toLocaleDateString('fr-FR')}</span>
                             </div>
-                            <div className="flex items-center gap-2">
-                              <Clock className="h-4 w-4" />
-                              <span>{reservation.time}</span>
+                            <div className="flex items-center gap-3 p-3 bg-secondary/30 rounded-lg hover:bg-secondary/50 transition-colors">
+                              <Clock className="h-5 w-5 text-primary flex-shrink-0" />
+                              <span className="text-sm">{reservation.time}</span>
                             </div>
-                            <div className="flex items-center gap-2">
-                              <Users className="h-4 w-4" />
-                              <span>{reservation.guests} personne{reservation.guests > 1 ? 's' : ''}</span>
+                            <div className="flex items-center gap-3 p-3 bg-secondary/30 rounded-lg hover:bg-secondary/50 transition-colors">
+                              <Users className="h-5 w-5 text-primary flex-shrink-0" />
+                              <span className="text-sm">{reservation.guests} personne{reservation.guests > 1 ? 's' : ''}</span>
                             </div>
                           </div>
 
                           {reservation.special_requests && (
-                            <div className="mt-4 p-3 bg-muted/50 rounded-lg">
-                              <p className="text-sm font-medium mb-1">Demandes spéciales:</p>
-                              <p className="text-sm text-muted-foreground">{reservation.special_requests}</p>
+                            <div className="mt-4 p-4 bg-gradient-to-r from-primary/5 to-accent/5 rounded-xl border border-primary/10">
+                              <p className="text-sm font-semibold mb-2 text-primary">Demandes spéciales:</p>
+                              <p className="text-sm text-muted-foreground leading-relaxed">{reservation.special_requests}</p>
                             </div>
                           )}
                         </div>
 
-                        <div className="flex gap-2 ml-4">
+                        <div className="flex lg:flex-col gap-2 w-full lg:w-auto">
                           {reservation.status !== 'confirmed' && (
                             <Button 
                               variant="outline" 
                               size="icon"
                               onClick={() => handleReservationStatus(reservation.id, 'confirmed')}
-                              className="hover-scale text-green-600 hover:text-green-700 hover:bg-green-50"
+                              className="hover-scale text-green-600 hover:text-green-700 hover:bg-green-50 border-green-200 hover:border-green-300 h-11 w-11"
                               title="Confirmer"
                             >
-                              <CheckCircle className="h-4 w-4" />
+                              <CheckCircle className="h-5 w-5" />
                             </Button>
                           )}
                           {reservation.status !== 'cancelled' && (
@@ -624,20 +682,20 @@ const Admin = () => {
                               variant="outline" 
                               size="icon"
                               onClick={() => handleReservationStatus(reservation.id, 'cancelled')}
-                              className="hover-scale text-orange-600 hover:text-orange-700 hover:bg-orange-50"
+                              className="hover-scale text-orange-600 hover:text-orange-700 hover:bg-orange-50 border-orange-200 hover:border-orange-300 h-11 w-11"
                               title="Annuler"
                             >
-                              <XCircle className="h-4 w-4" />
+                              <XCircle className="h-5 w-5" />
                             </Button>
                           )}
                           <Button 
                             variant="destructive" 
                             size="icon" 
                             onClick={() => handleDeleteReservation(reservation.id)}
-                            className="hover-scale"
+                            className="hover-scale h-11 w-11"
                             title="Supprimer"
                           >
-                            <Trash2 className="h-4 w-4" />
+                            <Trash2 className="h-5 w-5" />
                           </Button>
                         </div>
                       </div>
