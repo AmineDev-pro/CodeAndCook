@@ -65,9 +65,19 @@ interface Reservation {
   created_at: string;
 }
 
+interface SiteSetting {
+  id: string;
+  key: string;
+  value: string;
+  label: string;
+  category: string;
+}
+
 const Admin = () => {
   const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
   const [reservations, setReservations] = useState<Reservation[]>([]);
+  const [siteSettings, setSiteSettings] = useState<SiteSetting[]>([]);
+  const [editingSettings, setEditingSettings] = useState<Record<string, string>>({});
   const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -91,6 +101,7 @@ const Admin = () => {
     checkAdminAccess();
     fetchMenuItems();
     fetchReservations();
+    fetchSiteSettings();
   }, []);
 
   const checkAdminAccess = async () => {
@@ -135,6 +146,44 @@ const Admin = () => {
       .order('time', { ascending: false });
     
     if (data) setReservations(data);
+  };
+
+  const fetchSiteSettings = async () => {
+    const { data } = await supabase
+      .from('site_settings')
+      .select('*')
+      .order('category', { ascending: true })
+      .order('label', { ascending: true });
+    
+    if (data) {
+      setSiteSettings(data);
+      const settingsMap: Record<string, string> = {};
+      data.forEach(setting => {
+        settingsMap[setting.key] = setting.value;
+      });
+      setEditingSettings(settingsMap);
+    }
+  };
+
+  const handleUpdateSettings = async () => {
+    try {
+      const updates = Object.entries(editingSettings).map(([key, value]) => ({
+        key,
+        value,
+      }));
+
+      for (const update of updates) {
+        await supabase
+          .from('site_settings')
+          .update({ value: update.value })
+          .eq('key', update.key);
+      }
+
+      toast.success("Paramètres mis à jour avec succès!");
+      fetchSiteSettings();
+    } catch (error) {
+      toast.error("Erreur lors de la mise à jour");
+    }
   };
 
   const handleReservationStatus = async (id: string, status: 'confirmed' | 'cancelled') => {
@@ -375,12 +424,15 @@ const Admin = () => {
         </Card>
 
         <Tabs defaultValue="menu" className="w-full">
-          <TabsList className="grid w-full max-w-md mx-auto grid-cols-2 mb-8 h-12 bg-card shadow-lg">
+          <TabsList className="grid w-full max-w-2xl mx-auto grid-cols-3 mb-8 h-12 bg-card shadow-lg">
             <TabsTrigger value="menu" className="text-base data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white transition-all">
-              Gestion du Menu
+              Menu
             </TabsTrigger>
             <TabsTrigger value="reservations" className="text-base data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white transition-all">
               Réservations
+            </TabsTrigger>
+            <TabsTrigger value="content" className="text-base data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white transition-all">
+              Contenu du Site
             </TabsTrigger>
           </TabsList>
 
@@ -704,6 +756,78 @@ const Admin = () => {
                 ))
               )}
             </div>
+          </TabsContent>
+
+          <TabsContent value="content" className="animate-fade-in">
+            <div className="mb-8">
+              <h2 className="text-3xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                Contenu du Site
+              </h2>
+              <p className="text-muted-foreground mt-1">Modifiez tous les textes visibles sur votre site web</p>
+            </div>
+
+            <Card className="p-8 bg-gradient-to-br from-card to-card/50 border-2">
+              <div className="space-y-8">
+                {['general', 'sections', 'features', 'pages'].map((category) => {
+                  const categorySettings = siteSettings.filter(s => s.category === category);
+                  if (categorySettings.length === 0) return null;
+
+                  const categoryTitles: Record<string, string> = {
+                    general: '🏠 Informations Générales',
+                    sections: '📑 Titres des Sections',
+                    features: '⭐ Avantages & Caractéristiques',
+                    pages: '📄 Pages',
+                  };
+
+                  return (
+                    <div key={category} className="space-y-4">
+                      <h3 className="text-xl font-bold text-foreground border-b-2 border-primary/20 pb-2">
+                        {categoryTitles[category]}
+                      </h3>
+                      <div className="grid gap-4">
+                        {categorySettings.map((setting) => (
+                          <div key={setting.id} className="space-y-2">
+                            <Label htmlFor={setting.key} className="text-base font-medium">
+                              {setting.label}
+                            </Label>
+                            {setting.key.includes('description') ? (
+                              <Textarea
+                                id={setting.key}
+                                value={editingSettings[setting.key] || ''}
+                                onChange={(e) => setEditingSettings({
+                                  ...editingSettings,
+                                  [setting.key]: e.target.value
+                                })}
+                                rows={3}
+                                className="text-base"
+                              />
+                            ) : (
+                              <Input
+                                id={setting.key}
+                                value={editingSettings[setting.key] || ''}
+                                onChange={(e) => setEditingSettings({
+                                  ...editingSettings,
+                                  [setting.key]: e.target.value
+                                })}
+                                className="text-base h-12"
+                              />
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+
+                <Button 
+                  onClick={handleUpdateSettings}
+                  className="w-full bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-white shadow-lg hover-scale h-14 text-lg"
+                  size="lg"
+                >
+                  💾 Sauvegarder les Modifications
+                </Button>
+              </div>
+            </Card>
           </TabsContent>
         </Tabs>
       </div>

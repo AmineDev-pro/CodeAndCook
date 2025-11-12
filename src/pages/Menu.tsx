@@ -35,18 +35,27 @@ interface MenuItem {
 const Menu = () => {
   const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>("Tous");
+  const [pageTitle, setPageTitle] = useState<string>("Notre Menu");
 
   useEffect(() => {
-    const fetchMenuItems = async () => {
-      const { data } = await supabase
-        .from('menu_items')
-        .select('*')
-        .eq('is_available', true)
-        .order('category', { ascending: true });
+    const fetchData = async () => {
+      const [itemsResult, settingsResult] = await Promise.all([
+        supabase
+          .from('menu_items')
+          .select('*')
+          .eq('is_available', true)
+          .order('category', { ascending: true }),
+        supabase
+          .from('site_settings')
+          .select('value')
+          .eq('key', 'menu_page_title')
+          .maybeSingle()
+      ]);
       
-      if (data) setMenuItems(data);
+      if (itemsResult.data) setMenuItems(itemsResult.data);
+      if (settingsResult.data) setPageTitle(settingsResult.data.value);
     };
-    fetchMenuItems();
+    fetchData();
   }, []);
 
   const categories = ["Tous", ...Array.from(new Set(menuItems.map(item => item.category)))];
@@ -74,7 +83,7 @@ const Menu = () => {
               Retour
             </Button>
           </Link>
-          <h1 className="text-6xl font-bold text-white mb-6 animate-fade-in drop-shadow-2xl">Notre Menu</h1>
+          <h1 className="text-6xl font-bold text-white mb-6 animate-fade-in drop-shadow-2xl">{pageTitle}</h1>
           <p className="text-2xl text-white/90 animate-fade-in animation-delay-200 drop-shadow-lg">Découvrez nos délicieuses spécialités</p>
         </div>
       </section>

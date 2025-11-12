@@ -17,17 +17,32 @@ const menuImages: Record<string, string> = {
 
 const Index = () => {
   const [featuredItems, setFeaturedItems] = useState<any[]>([]);
+  const [siteSettings, setSiteSettings] = useState<Record<string, string>>({});
 
   useEffect(() => {
-    const fetchFeaturedItems = async () => {
-      const { data } = await supabase
-        .from('menu_items')
-        .select('*')
-        .eq('is_available', true)
-        .eq('is_featured', true);
-      if (data) setFeaturedItems(data);
+    const fetchData = async () => {
+      const [itemsResult, settingsResult] = await Promise.all([
+        supabase
+          .from('menu_items')
+          .select('*')
+          .eq('is_available', true)
+          .eq('is_featured', true),
+        supabase
+          .from('site_settings')
+          .select('*')
+      ]);
+
+      if (itemsResult.data) setFeaturedItems(itemsResult.data);
+      
+      if (settingsResult.data) {
+        const settingsMap: Record<string, string> = {};
+        settingsResult.data.forEach(setting => {
+          settingsMap[setting.key] = setting.value;
+        });
+        setSiteSettings(settingsMap);
+      }
     };
-    fetchFeaturedItems();
+    fetchData();
   }, []);
 
   return (
@@ -44,10 +59,13 @@ const Index = () => {
         </div>
         <div className="relative z-10 text-center px-4 max-w-5xl mx-auto animate-fade-in">
           <h1 className="text-6xl md:text-8xl font-bold text-white mb-6 drop-shadow-2xl tracking-tight">
-            Saveurs Authentiques
+            {siteSettings.restaurant_name || 'Le Jardin d\'Orient'}
           </h1>
-          <p className="text-2xl md:text-3xl text-white/95 mb-12 drop-shadow-lg font-light">
-            Découvrez l'art culinaire marocain traditionnel
+          <p className="text-2xl md:text-3xl text-white/95 mb-6 drop-shadow-lg font-light">
+            {siteSettings.restaurant_tagline || 'Découvrez les saveurs authentiques du Maroc'}
+          </p>
+          <p className="text-xl md:text-2xl text-white/90 mb-12 drop-shadow-lg font-light">
+            {siteSettings.hero_subtitle || 'Une expérience culinaire unique dans un cadre chaleureux'}
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <Link to="/menu">
@@ -73,33 +91,41 @@ const Index = () => {
       {/* Features Section */}
       <section className="py-24 px-4 bg-gradient-to-b from-background to-secondary/30">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-5xl font-bold text-center mb-16 animate-fade-in">Pourquoi Nous Choisir</h2>
+          <h2 className="text-5xl font-bold text-center mb-16 animate-fade-in">
+            {siteSettings.why_choose_title || 'Pourquoi Nous Choisir?'}
+          </h2>
           <div className="grid md:grid-cols-3 gap-8">
             <Card className="p-10 text-center hover:shadow-card-hover transition-all duration-500 hover:-translate-y-2 animate-fade-in bg-card/80 backdrop-blur-sm">
               <div className="mb-6 inline-flex p-4 bg-primary/10 rounded-full">
                 <ChefHat className="h-14 w-14 text-primary" />
               </div>
-              <h3 className="text-2xl font-semibold mb-4">Cuisine Authentique</h3>
+              <h3 className="text-2xl font-semibold mb-4">
+                {siteSettings.feature1_title || 'Cuisine Authentique'}
+              </h3>
               <p className="text-muted-foreground text-lg leading-relaxed">
-                Des recettes traditionnelles transmises de génération en génération
+                {siteSettings.feature1_description || 'Des recettes traditionnelles transmises de génération en génération'}
               </p>
             </Card>
             <Card className="p-10 text-center hover:shadow-card-hover transition-all duration-500 hover:-translate-y-2 animate-fade-in animation-delay-200 bg-card/80 backdrop-blur-sm">
               <div className="mb-6 inline-flex p-4 bg-primary/10 rounded-full">
                 <Clock className="h-14 w-14 text-primary" />
               </div>
-              <h3 className="text-2xl font-semibold mb-4">Service Rapide</h3>
+              <h3 className="text-2xl font-semibold mb-4">
+                {siteSettings.feature2_title || 'Service Rapide'}
+              </h3>
               <p className="text-muted-foreground text-lg leading-relaxed">
-                Préparation soignée et service efficace pour votre satisfaction
+                {siteSettings.feature2_description || 'Une équipe dévouée pour vous servir dans les meilleurs délais'}
               </p>
             </Card>
             <Card className="p-10 text-center hover:shadow-card-hover transition-all duration-500 hover:-translate-y-2 animate-fade-in animation-delay-400 bg-card/80 backdrop-blur-sm">
               <div className="mb-6 inline-flex p-4 bg-primary/10 rounded-full">
                 <MapPin className="h-14 w-14 text-primary" />
               </div>
-              <h3 className="text-2xl font-semibold mb-4">Ambiance Chaleureuse</h3>
+              <h3 className="text-2xl font-semibold mb-4">
+                {siteSettings.feature3_title || 'Ambiance Chaleureuse'}
+              </h3>
               <p className="text-muted-foreground text-lg leading-relaxed">
-                Un cadre accueillant qui vous fait voyager au Maroc
+                {siteSettings.feature3_description || 'Un cadre convivial inspiré des riads marocains'}
               </p>
             </Card>
           </div>
@@ -109,7 +135,9 @@ const Index = () => {
       {/* Featured Menu Items */}
       <section className="py-24 px-4 bg-secondary/30">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-5xl font-bold text-center mb-16 animate-fade-in">Nos Spécialités</h2>
+          <h2 className="text-5xl font-bold text-center mb-16 animate-fade-in">
+            {siteSettings.specialties_title || 'Nos Spécialités'}
+          </h2>
           <div className="grid md:grid-cols-3 gap-8 mb-16">
             {featuredItems.map((item, index) => (
               <Card 

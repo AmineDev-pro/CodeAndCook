@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -14,6 +14,7 @@ const Reservation = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
+  const [pageTitle, setPageTitle] = useState<string>("Réserver une Table");
   
   const [formData, setFormData] = useState({
     name: "",
@@ -24,6 +25,19 @@ const Reservation = () => {
     guests: "",
     special_requests: "",
   });
+
+  useEffect(() => {
+    const fetchSettings = async () => {
+      const { data } = await supabase
+        .from('site_settings')
+        .select('value')
+        .eq('key', 'reservation_page_title')
+        .maybeSingle();
+      
+      if (data) setPageTitle(data.value);
+    };
+    fetchSettings();
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -102,7 +116,7 @@ const Reservation = () => {
             </Button>
           </Link>
 
-          <h1 className="text-4xl md:text-5xl font-bold mb-3 text-center">Réserver une Table</h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-3 text-center">{pageTitle}</h1>
           <p className="text-muted-foreground text-center mb-8 text-lg">
             Rejoignez-nous pour une expérience culinaire inoubliable
           </p>
