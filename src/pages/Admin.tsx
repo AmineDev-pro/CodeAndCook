@@ -12,7 +12,7 @@ import { Plus, Pencil, Trash2, LogOut, Home, CheckCircle, XCircle, Calendar, Clo
 import { Link } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CategoryManager } from "@/components/CategoryManager";
-import { CommentsManager } from "@/components/CommentsManager";
+import { CommentManager } from "@/components/CommentManager";
 import tajineImage from "@/assets/tajine-poulet.jpg";
 import couscousImage from "@/assets/couscous-royal.jpg";
 import pastillaImage from "@/assets/pastilla.jpg";
@@ -678,7 +678,7 @@ const Admin = () => {
           </TabsContent>
 
           <TabsContent value="comments">
-            <CommentsManager />
+            <CommentManager />
           </TabsContent>
 
           <TabsContent value="reservations" className="animate-fade-in">
