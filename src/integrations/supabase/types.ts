@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      comments: {
+        Row: {
+          comment: string
+          created_at: string
+          email: string
+          id: string
+          name: string
+          rating: number
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          comment: string
+          created_at?: string
+          email: string
+          id?: string
+          name: string
+          rating: number
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          comment?: string
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string
+          rating?: number
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       menu_categories: {
         Row: {
           created_at: string

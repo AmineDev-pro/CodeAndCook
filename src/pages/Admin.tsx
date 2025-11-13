@@ -12,6 +12,7 @@ import { Plus, Pencil, Trash2, LogOut, Home, CheckCircle, XCircle, Calendar, Clo
 import { Link } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CategoryManager } from "@/components/CategoryManager";
+import { CommentsManager } from "@/components/CommentsManager";
 import tajineImage from "@/assets/tajine-poulet.jpg";
 import couscousImage from "@/assets/couscous-royal.jpg";
 import pastillaImage from "@/assets/pastilla.jpg";
@@ -443,17 +444,20 @@ const Admin = () => {
         </Card>
 
         <Tabs defaultValue="menu" className="w-full">
-          <TabsList className="grid w-full max-w-3xl mx-auto grid-cols-4 mb-8 h-12 bg-card shadow-lg">
-            <TabsTrigger value="menu" className="text-base data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white transition-all">
+          <TabsList className="grid w-full max-w-4xl mx-auto grid-cols-5 mb-8 h-12 bg-card shadow-lg">
+            <TabsTrigger value="menu" className="text-sm md:text-base data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white transition-all">
               Menu
             </TabsTrigger>
-            <TabsTrigger value="categories" className="text-base data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white transition-all">
+            <TabsTrigger value="categories" className="text-sm md:text-base data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white transition-all">
               Catégories
             </TabsTrigger>
-            <TabsTrigger value="reservations" className="text-base data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white transition-all">
+            <TabsTrigger value="reservations" className="text-sm md:text-base data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white transition-all">
               Réservations
             </TabsTrigger>
-            <TabsTrigger value="content" className="text-base data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white transition-all">
+            <TabsTrigger value="comments" className="text-sm md:text-base data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white transition-all">
+              Avis
+            </TabsTrigger>
+            <TabsTrigger value="content" className="text-sm md:text-base data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white transition-all">
               Contenu
             </TabsTrigger>
           </TabsList>
@@ -671,6 +675,10 @@ const Admin = () => {
 
           <TabsContent value="categories">
             <CategoryManager />
+          </TabsContent>
+
+          <TabsContent value="comments">
+            <CommentsManager />
           </TabsContent>
 
           <TabsContent value="reservations" className="animate-fade-in">

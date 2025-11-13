@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
 import { ChefHat, UtensilsCrossed, Clock, MapPin } from "lucide-react";
+import { CommentsList } from "@/components/CommentsList";
+import { CommentForm } from "@/components/CommentForm";
 import heroImage from "@/assets/hero-bg.jpg";
 import tajineImage from "@/assets/tajine-poulet.jpg";
 import couscousImage from "@/assets/couscous-royal.jpg";
@@ -177,6 +179,24 @@ const Index = () => {
                 Voir Tout le Menu
               </Button>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Comments Section */}
+      <section className="py-24 px-4 bg-gradient-to-b from-secondary/30 to-background">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-5xl font-bold text-center mb-4 animate-fade-in">
+            Avis de nos Clients
+          </h2>
+          <p className="text-xl text-muted-foreground text-center mb-16 animate-fade-in animation-delay-200">
+            Découvrez ce que nos clients pensent de nous
+          </p>
+          <div className="mb-16">
+            <CommentsList />
+          </div>
+          <div className="max-w-2xl mx-auto">
+            <CommentForm />
           </div>
         </div>
       </section>
