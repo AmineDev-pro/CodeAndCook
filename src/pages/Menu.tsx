@@ -43,7 +43,7 @@ const Menu = () => {
   const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
   const [categories, setCategories] = useState<MenuCategory[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>("Tous");
-  const [pageTitle, setPageTitle] = useState<string>("Notre Menu");
+  const [pageTitle, setPageTitle] = useState<string>(" Menu");
 
   useEffect(() => {
     const fetchData = async () => {
