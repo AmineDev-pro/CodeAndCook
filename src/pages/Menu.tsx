@@ -32,19 +32,32 @@ interface MenuItem {
   is_available: boolean;
 }
 
+interface MenuCategory {
+  id: string;
+  name: string;
+  display_order: number;
+  is_visible: boolean;
+}
+
 const Menu = () => {
   const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
+  const [categories, setCategories] = useState<MenuCategory[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>("Tous");
   const [pageTitle, setPageTitle] = useState<string>("Notre Menu");
 
   useEffect(() => {
     const fetchData = async () => {
-      const [itemsResult, settingsResult] = await Promise.all([
+      const [itemsResult, categoriesResult, settingsResult] = await Promise.all([
         supabase
           .from('menu_items')
           .select('*')
           .eq('is_available', true)
           .order('category', { ascending: true }),
+        supabase
+          .from('menu_categories')
+          .select('*')
+          .eq('is_visible', true)
+          .order('display_order', { ascending: true }),
         supabase
           .from('site_settings')
           .select('value')
@@ -53,12 +66,13 @@ const Menu = () => {
       ]);
       
       if (itemsResult.data) setMenuItems(itemsResult.data);
+      if (categoriesResult.data) setCategories(categoriesResult.data);
       if (settingsResult.data) setPageTitle(settingsResult.data.value);
     };
     fetchData();
   }, []);
 
-  const categories = ["Tous", ...Array.from(new Set(menuItems.map(item => item.category)))];
+  const categoryNames = ["Tous", ...categories.map(cat => cat.name)];
 
   const filteredItems = selectedCategory === "Tous" 
     ? menuItems 
@@ -92,7 +106,7 @@ const Menu = () => {
       <section className="py-10 px-4 bg-white/80 backdrop-blur-sm border-b sticky top-0 z-20 shadow-md">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-wrap gap-4 justify-center">
-            {categories.map((category, index) => (
+            {categoryNames.map((category, index) => (
               <Badge
                 key={category}
                 variant={selectedCategory === category ? "default" : "outline"}

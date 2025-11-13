@@ -18,6 +18,7 @@ const menuImages: Record<string, string> = {
 const Index = () => {
   const [featuredItems, setFeaturedItems] = useState<any[]>([]);
   const [siteSettings, setSiteSettings] = useState<Record<string, string>>({});
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -41,9 +42,19 @@ const Index = () => {
         });
         setSiteSettings(settingsMap);
       }
+      
+      setIsLoading(false);
     };
     fetchData();
   }, []);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-pulse text-2xl text-muted-foreground">Chargement...</div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen">
@@ -147,7 +158,7 @@ const Index = () => {
               >
                 <div className="aspect-video overflow-hidden">
                   <img 
-                    src={menuImages[item.name] || tajineImage}
+                    src={item.image_url || menuImages[item.name] || tajineImage}
                     alt={item.name}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />

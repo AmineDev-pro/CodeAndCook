@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import { Plus, Pencil, Trash2, LogOut, Home, CheckCircle, XCircle, Calendar, Clock, Users, Mail, Phone, Database, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { CategoryManager } from "@/components/CategoryManager";
 import tajineImage from "@/assets/tajine-poulet.jpg";
 import couscousImage from "@/assets/couscous-royal.jpg";
 import pastillaImage from "@/assets/pastilla.jpg";
@@ -73,10 +74,18 @@ interface SiteSetting {
   category: string;
 }
 
+interface MenuCategory {
+  id: string;
+  name: string;
+  display_order: number;
+  is_visible: boolean;
+}
+
 const Admin = () => {
   const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
   const [reservations, setReservations] = useState<Reservation[]>([]);
   const [siteSettings, setSiteSettings] = useState<SiteSetting[]>([]);
+  const [menuCategories, setMenuCategories] = useState<MenuCategory[]>([]);
   const [editingSettings, setEditingSettings] = useState<Record<string, string>>({});
   const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -102,6 +111,7 @@ const Admin = () => {
     fetchMenuItems();
     fetchReservations();
     fetchSiteSettings();
+    fetchMenuCategories();
   }, []);
 
   const checkAdminAccess = async () => {
@@ -163,6 +173,15 @@ const Admin = () => {
       });
       setEditingSettings(settingsMap);
     }
+  };
+
+  const fetchMenuCategories = async () => {
+    const { data } = await supabase
+      .from('menu_categories')
+      .select('*')
+      .order('display_order', { ascending: true });
+    
+    if (data) setMenuCategories(data);
   };
 
   const handleUpdateSettings = async () => {
@@ -424,15 +443,18 @@ const Admin = () => {
         </Card>
 
         <Tabs defaultValue="menu" className="w-full">
-          <TabsList className="grid w-full max-w-2xl mx-auto grid-cols-3 mb-8 h-12 bg-card shadow-lg">
+          <TabsList className="grid w-full max-w-3xl mx-auto grid-cols-4 mb-8 h-12 bg-card shadow-lg">
             <TabsTrigger value="menu" className="text-base data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white transition-all">
               Menu
+            </TabsTrigger>
+            <TabsTrigger value="categories" className="text-base data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white transition-all">
+              Catégories
             </TabsTrigger>
             <TabsTrigger value="reservations" className="text-base data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white transition-all">
               Réservations
             </TabsTrigger>
             <TabsTrigger value="content" className="text-base data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white transition-all">
-              Contenu du Site
+              Contenu
             </TabsTrigger>
           </TabsList>
 
@@ -505,10 +527,11 @@ const Admin = () => {
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="Entrées">Entrées</SelectItem>
-                            <SelectItem value="Plats Principaux">Plats Principaux</SelectItem>
-                            <SelectItem value="Desserts">Desserts</SelectItem>
-                            <SelectItem value="Boissons">Boissons</SelectItem>
+                            {menuCategories.map((category) => (
+                              <SelectItem key={category.id} value={category.name}>
+                                {category.name}
+                              </SelectItem>
+                            ))}
                           </SelectContent>
                         </Select>
                       </div>
@@ -644,6 +667,10 @@ const Admin = () => {
                 </Card>
               ))}
             </div>
+          </TabsContent>
+
+          <TabsContent value="categories">
+            <CategoryManager />
           </TabsContent>
 
           <TabsContent value="reservations" className="animate-fade-in">
