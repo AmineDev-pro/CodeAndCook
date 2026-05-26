@@ -796,7 +796,7 @@ const Admin = () => {
           <TabsContent value="content" className="animate-fade-in">
             <div className="mb-8">
               <h2 className="text-3xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                Contenu du Site
+                Contenu
               </h2>
               <p className="text-muted-foreground mt-1">Modifiez tous les textes visibles sur votre site web</p>
             </div>
@@ -859,7 +859,7 @@ const Admin = () => {
                   className="w-full bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-white shadow-lg hover-scale h-14 text-lg"
                   size="lg"
                 >
-                  💾 Sauvegarder les Modifications
+                  💾 Enregistrer les modifications
                 </Button>
               </div>
             </Card>
